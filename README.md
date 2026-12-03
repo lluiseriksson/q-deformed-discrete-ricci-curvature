@@ -5,7 +5,7 @@
 
 ## Overview
 
-This repository provides the complete manuscript (`v1.0.1`), standalone zero-Mathlib **Lean 4.36.0** constructive formalization, **AST-audited zero-float SymPy/Python** exact verification suite, and reproducible exploratory numerics for:
+This repository provides the complete manuscript (`v1.0.2`), standalone zero-Mathlib **Lean 4.36.0** constructive formalization, **AST-audited zero-float SymPy/Python** exact verification suite, and reproducible exploratory numerics for:
 
 > *Exact Bakry–Émery and Lin–Lu–Yau Curvatures, Erbar–Maas Entropic Lower Bounds, and the Lichnerowicz Chasm Across All Five $q$-Deformed Classical Association Schemes*
 
@@ -24,8 +24,8 @@ Using the unnormalized adjacency Laplacian $\Delta = A - kI$ (with spectral gap 
 
 | Layer | Artifact | Scope & Result |
 | :--- | :--- | :--- |
-| **Layer 1 (Lean 4.36.0)** | [`lean/QDeformedDiscreteRicci.lean`](lean/QDeformedDiscreteRicci.lean), [`lean/AuditAxioms.lean`](lean/AuditAxioms.lean) | **26/26 scalar integer-ring theorems**, zero Mathlib, `-DwarningAsError=true`, pure constructive axioms `[propext, Quot.sound]` (`0 sorryAx`, `0 Classical.choice`, `0 Lean.ofReduceBool`, `0 Lean.trustCompiler`). |
-| **Layer 2 (Zero-Float SymPy)** | [`scripts/verify_q_deformed_ricci.py`](scripts/verify_q_deformed_ricci.py), [`data/verification_certificate.json`](data/verification_certificate.json) | `ZERO_FLOAT_AST_CLEAN` (`0` float violations). Exact finite graphs over $\mathbb{Q}$ (`Bil_2(2,2)`, `DualPolar_C2(2)`, `Her_4(2)`, `Grassmann_J2(4,2)`, `Alt_2(4)`), full symbolic local Bose–Mesner diagonalization for all 5 families, exact symbolic $\sigma_s$ Bochner decomposition on $K_3, K_4, \mathrm{Bil}_2(2,2), K_9 \times K_3$ over $\mathbb{F}_3^3$, exact Lichnerowicz chasm, and exact $\mathrm{SL}_4(\mathbb{F}_2) \curvearrowright J_2(4,2)$ transvection lumping (`105` transvections, `p_hold = 11/35`, `mu = 4`, `3360` braids). `master_sha256 = 1d069e9306e534129bb102930871f31a8687336598316bfb3cfbe48b60e60b34`. |
+| **Layer 1 (Lean 4.36.0)** | [`lean/QDeformedDiscreteRicci.lean`](lean/QDeformedDiscreteRicci.lean), [`lean/AuditAxioms.lean`](lean/AuditAxioms.lean) | **27/27 scalar integer-ring theorems**, zero Mathlib, `-DwarningAsError=true`, pure constructive axioms `[propext, Quot.sound]` (`0 sorryAx`, `0 Classical.choice`, `0 Lean.ofReduceBool`, `0 Lean.trustCompiler`). |
+| **Layer 2 (Zero-Float SymPy)** | [`scripts/verify_q_deformed_ricci.py`](scripts/verify_q_deformed_ricci.py), [`data/verification_certificate.json`](data/verification_certificate.json) | `ZERO_FLOAT_AST_CLEAN` (`0` float violations). Exact finite graphs over $\mathbb{Q}$ (`Bil_2(2,2)`, `DualPolar_C2(2)`, `Her_4(2)`, `Grassmann_J2(4,2)`, `Alt_2(4)`), full symbolic local Bose–Mesner diagonalization for all 5 families, exact symbolic $\sigma_s$ Bochner decomposition on $K_3, K_4, \mathrm{Bil}_2(2,2), K_9 \times K_3$ over $\mathbb{F}_3^3$, exact Lichnerowicz chasm, and exact $\mathrm{SL}_4(\mathbb{F}_2) \curvearrowright J_2(4,2)$ transvection lumping (`105` transvections, `p_hold = 11/35`, `mu = 4`, `3360` braids). `master_sha256 = a101214c6e942c4b98bf2b235b4f30089b9a329aded7a180babb7516c979e067`. |
 | **Layer 3 (Regression CI)** | [`tests/test_q_deformed_ricci.py`](tests/test_q_deformed_ricci.py), [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Automated GitHub Actions CI compiling Lean 4 + axiom audit + zero-float SymPy verifier + `pytest`. |
 | **Layer 4 (Exploratory Numerics)** | [`scripts/exploratory_erbar_maas_boost.py`](scripts/exploratory_erbar_maas_boost.py), [`data/exploratory_erbar_maas_boost.json`](data/exploratory_erbar_maas_boost.json) | Floating-point BFGS minimization upper bounds strictly separated from exact proofs, motivating Open Problems 8.1–8.2. |
 

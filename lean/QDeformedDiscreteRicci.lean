@@ -2,9 +2,9 @@
   QDeformedDiscreteRicci.lean
   Standalone zero-Mathlib Lean 4.36.0 constructive integer-ring formalization
   for:
-    "Exact Discrete Ricci Curvatures, Local Bose-Mesner Bakry-Emery Saturation,
-     Erbar-Maas Entropic Curvature, and Non-Asymptotic MLSI Across All Five
-     q-Deformed Classical Association Schemes"
+    "Exact Bakry-Emery and Lin-Lu-Yau Curvatures, Erbar-Maas Entropic Lower
+     Bounds, and the Lichnerowicz Chasm Across All Five q-Deformed Classical
+     Association Schemes"
   Author: Lluis Eriksson (2026), MIT License.
   Target axioms: pure constructive [propext, Quot.sound] only
   (0 sorryAx, 0 Classical.choice, 0 Lean.ofReduceBool, 0 Lean.trustCompiler).
@@ -334,6 +334,32 @@ theorem alt_excess_v2_pos (q Q : Int) (hq : 2 ≤ q) (hQ : 4 ≤ Q) :
     omega
   have hQqq : 0 < Q * (q * q) := int_mul_pos (by omega) (int_mul_pos (by omega) (by omega))
   exact int_mul_pos (by omega) (by omega)
+
+/-- (17b) Alternating Forms Alt_q(n) V_f excess Q^2*q*(q^2 + 2) - Q*q*(q + 1) - 1 > 0 for q >= 2, Q >= 4. -/
+theorem alt_excess_f_pos (q Q : Int) (hq : 2 ≤ q) (hQ : 4 ≤ Q) :
+    0 < (Q * Q) * q * (q * q + 2) - Q * q * (q + 1) - 1 := by
+  have h1 : q + 1 ≤ q * q + 2 := by
+    have h := int_mul_nonneg (show 0 ≤ q - 2 by omega) (show 0 ≤ q + 1 by omega)
+    rw [Int.sub_mul, Int.mul_add, Int.mul_add, Int.mul_one] at h
+    have c : 2 * q = q * 2 := Int.mul_comm 2 q
+    omega
+  have hQ2 : 4 * Q ≤ Q * Q := by
+    have h := int_mul_nonneg (show 0 ≤ Q - 4 by omega) (show 0 ≤ Q by omega)
+    rw [Int.sub_mul] at h; omega
+  have hQq_pos : 0 < Q * q := int_mul_pos (by omega) (by omega)
+  have h2 : Q * q + 1 ≤ (Q * Q) * q := by
+    have h := int_mul_nonneg (show 0 ≤ Q * Q - 4 * Q by omega) (show 0 ≤ q by omega)
+    rw [Int.sub_mul, Int.mul_assoc 4 Q q] at h
+    omega
+  have h3a : (Q * q + 1) * (q + 1) ≤ (Q * Q) * q * (q + 1) := by
+    have h := int_mul_nonneg (show 0 ≤ (Q * Q) * q - (Q * q + 1) by omega) (show 0 ≤ q + 1 by omega)
+    rw [Int.sub_mul] at h; omega
+  have h3b : (Q * Q) * q * (q + 1) ≤ (Q * Q) * q * (q * q + 2) := by
+    have h := int_mul_nonneg (show 0 ≤ (Q * Q) * q by omega) (show 0 ≤ (q * q + 2) - (q + 1) by omega)
+    rw [Int.mul_sub] at h; omega
+  have h4 : (Q * q + 1) * (q + 1) = Q * q * (q + 1) + (q + 1) := by
+    rw [Int.add_mul, Int.one_mul]
+  omega
 
 -- =========================================================================
 -- Part V: Unified Class-2 Bipartite Degree d_bip >= 1 (Lin-Lu-Yau = 2 + a_1)

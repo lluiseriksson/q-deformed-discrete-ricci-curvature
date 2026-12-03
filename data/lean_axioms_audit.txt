@@ -16,6 +16,7 @@
 'QDeformedDiscreteRicci.hermitian_excess_f_pos' depends on axioms: [propext, Quot.sound]
 'QDeformedDiscreteRicci.alt_excess_v1_pos' depends on axioms: [propext, Quot.sound]
 'QDeformedDiscreteRicci.alt_excess_v2_pos' depends on axioms: [propext, Quot.sound]
+'QDeformedDiscreteRicci.alt_excess_f_pos' depends on axioms: [propext, Quot.sound]
 'QDeformedDiscreteRicci.dbip_bil_her_pos' depends on axioms: [propext, Quot.sound]
 'QDeformedDiscreteRicci.dbip_grassmann_dp_pos' depends on axioms: [propext, Quot.sound]
 'QDeformedDiscreteRicci.dbip_alt_pos' depends on axioms: [propext, Quot.sound]

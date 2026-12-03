@@ -1,8 +1,7 @@
 """
 AST-pure zero-float exact SymPy verification suite for:
-  "Exact Discrete Ricci Curvatures, Local Bose-Mesner Bakry-Emery Saturation,
-   Erbar-Maas Entropic Curvature, and Non-Asymptotic MLSI Across All Five
-   q-Deformed Classical Association Schemes"
+  "Exact Bakry-Emery and Lin-Lu-Yau Curvatures, Erbar-Maas Entropic Lower Bounds,
+   and the Lichnerowicz Chasm Across All Five q-Deformed Classical Association Schemes"
 
 Author: Lluis Eriksson (2026), MIT License.
 STRICT ZERO-FLOAT POLICY:

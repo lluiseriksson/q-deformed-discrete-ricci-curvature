@@ -18,6 +18,7 @@ import QDeformedDiscreteRicci
 #print axioms QDeformedDiscreteRicci.hermitian_excess_f_pos
 #print axioms QDeformedDiscreteRicci.alt_excess_v1_pos
 #print axioms QDeformedDiscreteRicci.alt_excess_v2_pos
+#print axioms QDeformedDiscreteRicci.alt_excess_f_pos
 #print axioms QDeformedDiscreteRicci.dbip_bil_her_pos
 #print axioms QDeformedDiscreteRicci.dbip_grassmann_dp_pos
 #print axioms QDeformedDiscreteRicci.dbip_alt_pos
