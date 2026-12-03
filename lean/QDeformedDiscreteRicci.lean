@@ -23,7 +23,7 @@ private theorem int_mul_pos {a b : Int} (ha : 0 < a) (hb : 0 < b) : 0 < a * b :=
 -- Part I: Universal Amply-Regular Bakry-Emery Schur Complement Identities
 -- =========================================================================
 
-/-- (1) Complete-square identity for distance-2 vertices in Gamma_2:
+/-- (1) Complete-square identity for distance-2 vertices in Gamma_2 (unit c_2 = 1):
     (1/4) z^2 - y*z + (3/4) y^2 = (1/4)(z - 2y)^2 - (1/4) y^2 (scaled by 4). -/
 theorem dist2_complete_square (y z : Int) :
     z * z - 4 * y * z + 3 * y * y = (z - 2 * y) * (z - 2 * y) - y * y := by
@@ -40,6 +40,44 @@ theorem dist2_complete_square (y z : Int) :
   have c4 : 4 * y * z = 4 * (y * z) := Int.mul_assoc 4 y z
   have c5 : 3 * y * y = 3 * (y * y) := Int.mul_assoc 3 y y
   rw [h1, c4, c5]
+  omega
+
+/-- (1b) General-c_2 complete-square identity for distance-2 vertices in Gamma_2:
+    (c_2/4) w^2 - s*w = (c_2/4)(w - (2/c_2)s)^2 - (1/c_2)s^2, cleared by 4*c_2:
+    c_2 * (c_2 * w^2 - 4 * s * w) = (c_2 * w - 2 * s)^2 - 4 * s^2. -/
+theorem dist2_general_c2_complete_square (c2 w s : Int) :
+    c2 * (c2 * (w * w) - 4 * (s * w))
+      = (c2 * w - 2 * s) * (c2 * w - 2 * s) - 4 * (s * s) := by
+  have hL : c2 * (c2 * (w * w) - 4 * (s * w))
+      = (c2 * w) * (c2 * w) - 4 * (c2 * w * s) := by
+    rw [Int.mul_sub]
+    have a1 : c2 * (c2 * (w * w)) = (c2 * w) * (c2 * w) := by
+      calc
+        c2 * (c2 * (w * w)) = (c2 * c2) * (w * w) := (Int.mul_assoc _ _ _).symm
+        _ = (c2 * c2) * w * w := (Int.mul_assoc (c2 * c2) w w).symm
+        _ = c2 * (c2 * w) * w := by rw [Int.mul_assoc c2 c2 w]
+        _ = c2 * (w * c2) * w := by rw [Int.mul_comm c2 w]
+        _ = (c2 * w) * c2 * w := by rw [← Int.mul_assoc c2 w c2]
+        _ = (c2 * w) * (c2 * w) := Int.mul_assoc (c2 * w) c2 w
+    have a2 : c2 * (4 * (s * w)) = 4 * (c2 * w * s) := by
+      calc
+        c2 * (4 * (s * w)) = 4 * (c2 * (s * w)) := by rw [← Int.mul_assoc, Int.mul_comm c2 4, Int.mul_assoc]
+        _ = 4 * (c2 * (w * s)) := by rw [Int.mul_comm s w]
+        _ = 4 * (c2 * w * s) := by rw [← Int.mul_assoc c2 w s]
+    rw [a1, a2]
+  have hR : (c2 * w - 2 * s) * (c2 * w - 2 * s)
+      = (c2 * w) * (c2 * w) - 4 * (c2 * w * s) + 4 * (s * s) := by
+    rw [Int.sub_mul, Int.mul_sub, Int.mul_sub]
+    have b1 : c2 * w * (2 * s) = 2 * (c2 * w * s) := by
+      rw [← Int.mul_assoc, Int.mul_comm (c2 * w) 2, Int.mul_assoc]
+    have b2 : 2 * s * (c2 * w) = 2 * (c2 * w * s) := by
+      rw [Int.mul_assoc, Int.mul_comm s (c2 * w)]
+    have b3 : 2 * s * (2 * s) = 4 * (s * s) := by
+      rw [Int.mul_assoc 2 s (2 * s), ← Int.mul_assoc s 2 s, Int.mul_comm s 2, Int.mul_assoc 2 s s, ← Int.mul_assoc 2 2 (s * s)]
+      omega
+    rw [b1, b2, b3]
+    omega
+  rw [hL, hR]
   omega
 
 /-- (2) Universal constant-vector eigenvalue of 2S on N_1(x):

@@ -1,6 +1,7 @@
 import QDeformedDiscreteRicci
 
 #print axioms QDeformedDiscreteRicci.dist2_complete_square
+#print axioms QDeformedDiscreteRicci.dist2_general_c2_complete_square
 #print axioms QDeformedDiscreteRicci.amply_regular_const_eig
 #print axioms QDeformedDiscreteRicci.saturation_equiv_scaled
 #print axioms QDeformedDiscreteRicci.bil_bbt_row_sum

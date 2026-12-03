@@ -1,8 +1,8 @@
 {
-  "paper": "Exact Discrete Ricci Curvatures, Local Bose-Mesner Bakry-Emery Saturation, Erbar-Maas Entropic Curvature, and Non-Asymptotic MLSI Across All Five q-Deformed Classical Association Schemes",
+  "paper": "Exact Bakry-Emery and Lin-Lu-Yau Curvatures, Erbar-Maas Entropic Lower Bounds, and the Lichnerowicz Chasm Across All Five q-Deformed Classical Association Schemes",
   "ast_audit": {
     "status": "ZERO_FLOAT_AST_CLEAN",
-    "script_sha256": "b417dacfa0f48e3ea35e2368ef973d9ba176ef98ccc8f489bb1e63bab18f118d",
+    "script_sha256": "454de825da256adb9779da1f9692dd3ba9e2094696c2df1cac4e866f3b7a0ff9",
     "violations": 0
   },
   "explicit_finite_graphs": {
@@ -144,7 +144,15 @@
   "lichnerowicz_chasm": {
     "universal_chasm_formula": "(b - 1)*(beta - alpha)*[D - 1]_b",
     "b_eq_1_sharpness_verified": true,
-    "hermitian_lambda1_formula": "q^(2n - 2)*(q - 1)"
+    "hermitian_lambda1_formula": "q^(2n - 2)*(q - 1)",
+    "sl4_f2_transvections": {
+      "num_transvections": 105,
+      "holding_count": 33,
+      "holding_prob_exact": "11/35",
+      "grassmann_degree": 18,
+      "uniform_edge_multiplicity": 4,
+      "braid_pairs_verified": 3360
+    }
   },
-  "master_sha256": "60947cbc5841358665656e7638da36c15ce08cf5476eab07ab7f1da0324bfa92"
+  "master_sha256": "1d069e9306e534129bb102930871f31a8687336598316bfb3cfbe48b60e60b34"
 }

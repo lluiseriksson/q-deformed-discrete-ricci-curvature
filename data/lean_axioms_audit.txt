@@ -1,4 +1,5 @@
 'QDeformedDiscreteRicci.dist2_complete_square' depends on axioms: [propext, Quot.sound]
+'QDeformedDiscreteRicci.dist2_general_c2_complete_square' depends on axioms: [propext, Quot.sound]
 'QDeformedDiscreteRicci.amply_regular_const_eig' depends on axioms: [propext, Quot.sound]
 'QDeformedDiscreteRicci.saturation_equiv_scaled' depends on axioms: [propext, Quot.sound]
 'QDeformedDiscreteRicci.bil_bbt_row_sum' depends on axioms: [propext, Quot.sound]

@@ -516,10 +516,64 @@ def verify_lichnerowicz_chasm() -> dict:
     lam1_her = sp.simplify(k_her - th2_her)
     assert sp.simplify(lam1_her - q ** (2 * n - 2) * (q - 1)) == 0
 
+    # Exact zero-float SL_4(F_2) -> J_2(4, 2) transvection representation check (Proposition 4.4)
+    vecs = [v for v in product([0, 1], repeat=4) if any(v)]
+    trans = []
+    for u in vecs:
+        for phi in vecs:
+            if sum(u[i] * phi[i] for i in range(4)) % 2 == 0:
+                trans.append((u, phi))
+    assert len(trans) == 105
+
+    def apply_t(T: tuple, v: tuple) -> tuple:
+        u, phi = T
+        dot = sum(phi[i] * v[i] for i in range(4)) % 2
+        return tuple((v[i] ^ (dot & u[i])) for i in range(4))
+
+    def mat_of(T: tuple) -> tuple:
+        u, phi = T
+        return tuple(tuple(((1 if i == j else 0) ^ (u[i] & phi[j])) for j in range(4)) for i in range(4))
+
+    def mat_mul(A: tuple, B: tuple) -> tuple:
+        return tuple(tuple(sum(A[i][r] * B[r][j] for r in range(4)) % 2 for j in range(4)) for i in range(4))
+
+    # Fix base 2-subspace X = span(e_0, e_1) = {(0,0,0,0), (1,0,0,0), (0,1,0,0), (1,1,0,0)}
+    X = frozenset([(0, 0, 0, 0), (1, 0, 0, 0), (0, 1, 0, 0), (1, 1, 0, 0)])
+    hits: dict[frozenset, int] = {}
+    held = 0
+    for T in trans:
+        img = frozenset(apply_t(T, v) for v in X)
+        if img == X:
+            held += 1
+        else:
+            hits[img] = hits.get(img, 0) + 1
+    assert held == 33  # exact holding probability 33/105 = 11/35
+    assert len(hits) == 18 and set(hits.values()) == {4}  # uniform edge multiplicity mu = 4
+
+    # Exact S_3 braid check: T1 T2 T1 == T2 T1 T2 whenever phi1(u2)*phi2(u1) == 1 (mod 2)
+    braid_checked = 0
+    mats = [mat_of(T) for T in trans]
+    for i, (u1, p1) in enumerate(trans):
+        for j, (u2, p2) in enumerate(trans):
+            c12 = sum(p1[r] * u2[r] for r in range(4)) % 2
+            c21 = sum(p2[r] * u1[r] for r in range(4)) % 2
+            if c12 == 1 and c21 == 1:
+                assert mat_mul(mat_mul(mats[i], mats[j]), mats[i]) == mat_mul(mat_mul(mats[j], mats[i]), mats[j])
+                braid_checked += 1
+    assert braid_checked == 3360
+
     return {
         "universal_chasm_formula": "(b - 1)*(beta - alpha)*[D - 1]_b",
         "b_eq_1_sharpness_verified": True,
         "hermitian_lambda1_formula": "q^(2n - 2)*(q - 1)",
+        "sl4_f2_transvections": {
+            "num_transvections": 105,
+            "holding_count": 33,
+            "holding_prob_exact": "11/35",
+            "grassmann_degree": 18,
+            "uniform_edge_multiplicity": 4,
+            "braid_pairs_verified": 3360,
+        },
     }
 
 
@@ -537,10 +591,10 @@ def main() -> None:
     print("[4/5] Symbolic Erbar-Maas F_q-Line / Triangle / 4-Cycle Bochner Identity: EXACT PASS")
 
     t_lich = verify_lichnerowicz_chasm()
-    print("[5/5] Universal Classical-Parameter Lichnerowicz Chasm & Hermitian Spectral Gap: EXACT PASS")
+    print("[5/5] Universal Classical-Parameter Lichnerowicz Chasm, Hermitian Gap & SL_4(F_2) Transvections: EXACT PASS")
 
     cert = {
-        "paper": "Exact Discrete Ricci Curvatures, Local Bose-Mesner Bakry-Emery Saturation, Erbar-Maas Entropic Curvature, and Non-Asymptotic MLSI Across All Five q-Deformed Classical Association Schemes",
+        "paper": "Exact Bakry-Emery and Lin-Lu-Yau Curvatures, Erbar-Maas Entropic Lower Bounds, and the Lichnerowicz Chasm Across All Five q-Deformed Classical Association Schemes",
         "ast_audit": ast_res,
         "explicit_finite_graphs": t_fin,
         "symbolic_five_families": t_sym,
