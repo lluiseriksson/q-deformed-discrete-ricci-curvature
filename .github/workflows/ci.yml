@@ -1,0 +1,37 @@
+name: Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies
+        run: pip install sympy pytest
+
+      - name: Run AST-pure zero-float SymPy verification suite
+        run: |
+          python scripts/verify_q_deformed_ricci.py
+          pytest -v tests/test_q_deformed_ricci.py
+
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Compile standalone Lean 4 formalization & axiom audit
+        run: |
+          cd lean
+          lean -DwarningAsError=true -o QDeformedDiscreteRicci.olean QDeformedDiscreteRicci.lean
+          LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean
